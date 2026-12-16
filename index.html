@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Was kostet's wirklich?</title>
-<meta name="description" content="Importkosten-Rechner Schweiz: Endpreis deiner Auslandsbestellung mit Einfuhr-MWST und Verzollungsgebühr.">
+<meta name="description" content="Importkosten-Rechner Schweiz: Pakete aus dem Ausland, Reise-Freimengen, verbotene Waren, Shops mit Schweizer MWST, Rücksendung.">
 <meta name="theme-color" content="#0f766e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='34' text-anchor='middle' fill='%23fff'%3EFr%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,25 +13,33 @@
 :root{color-scheme:light dark;
  --acc:light-dark(#0f766e,#2dd4bf);--acc2:light-dark(#1e40af,#60a5fa);--acc-ink:light-dark(#fff,#04201d);
  --bg:light-dark(#fff,#000);--soft:light-dark(#f5f5f7,#111214);--card:light-dark(#fff,#1a1b1e);--ink:light-dark(#1d1d1f,#f5f5f7);
- --mute:light-dark(#6e6e73,#86868b);--line:light-dark(#e5e5ea,#2c2c30);--ok:light-dark(#047857,#34d399);--warn:light-dark(#b45309,#fbbf24)}
+ --mute:light-dark(#6e6e73,#86868b);--line:light-dark(#e5e5ea,#2c2c30);--ok:light-dark(#047857,#34d399);--warn:light-dark(#b45309,#fbbf24);--bad:light-dark(#b91c1c,#f87171)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 Inter,-apple-system,system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip}
 a{color:var(--acc)}
+button{font:inherit;cursor:pointer}
 .bar{position:sticky;top:0;z-index:5;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line)}
-.bar div{max-width:980px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.bar>div{max-width:980px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
 .bar i{width:24px;height:24px;border-radius:6px;background:var(--acc);color:var(--acc-ink);font:800 11px/24px Inter;text-align:center;font-style:normal}
-.bar a{margin-left:auto;text-decoration:none;font-weight:500;font-size:14px}
 
-.hero{text-align:center;padding:36px 20px 22px;max-width:980px;margin:0 auto}
-.hero h1{font-size:clamp(42px,9vw,80px);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:0;
+.hero{text-align:center;padding:34px 20px 18px;max-width:980px;margin:0 auto}
+.hero h1{font-size:clamp(40px,9vw,76px);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:0;
  background:linear-gradient(120deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{font-size:clamp(19px,3vw,26px);color:var(--mute);margin:12px 0 0;font-weight:500}
+.hero p{font-size:clamp(18px,3vw,24px);color:var(--mute);margin:10px 0 0;font-weight:500}
 
-.tool{max-width:560px;margin:0 auto;padding:12px 16px 40px;display:grid;gap:14px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 16px 14px;max-width:600px;margin:0 auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:0;background:var(--soft);color:var(--ink);padding:9px 15px;border-radius:999px;font-weight:600;font-size:15px;scroll-snap-align:start;transition:background .2s,color .2s}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tabs button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+.tool{max-width:560px;margin:0 auto;padding:0 16px 40px}
+.panel{display:grid;gap:14px;animation:fade .4s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
 .res{background:#0b1220;color:#fff;border-radius:26px;padding:24px;box-shadow:0 30px 60px -20px #0f766e55}
 .res small{opacity:.6;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
-.total{font:800 clamp(44px,12vw,60px)/1.05 Inter;letter-spacing:-.03em;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.total{font:800 clamp(42px,12vw,58px)/1.05 Inter;letter-spacing:-.03em;margin:6px 0 4px;font-variant-numeric:tabular-nums}
 .sum{margin:0;font-size:15px;opacity:.8}
 .bars{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:16px 0 10px;background:#ffffff1f}
 .bars i{display:block;transition:width .5s cubic-bezier(.2,.8,.2,1)}
@@ -47,9 +55,10 @@ a{color:var(--acc)}
 
 .card{background:var(--soft);border-radius:26px;padding:18px;display:grid;gap:12px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 label{display:grid;gap:5px;font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
 input,select{font:17px Inter,sans-serif;color:var(--ink);padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-height:48px;width:100%;letter-spacing:-.01em}
-input:focus-visible,select:focus-visible,summary:focus-visible,.seg label:focus-within{outline:3px solid var(--acc);outline-offset:1px}
+input:focus-visible,select:focus-visible,summary:focus-visible,.seg label:focus-within,.btn:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
 .money{position:relative}.money input{padding-right:50px}.money em{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--mute);font-size:14px;font-weight:500;text-transform:none}
 .seg{display:flex;border-radius:12px;padding:3px;background:var(--line)}
 .seg label{flex:1;display:block;text-align:center;padding:9px 6px;cursor:pointer;font-weight:600;font-size:15px;color:var(--ink);border-radius:9px;text-transform:none;letter-spacing:0;transition:background .2s}
@@ -59,48 +68,78 @@ input:focus-visible,select:focus-visible,summary:focus-visible,.seg label:focus-
 .card details summary{cursor:pointer;list-style:none;font-weight:600;font-size:15px;color:var(--acc);padding:4px 0}
 .card details summary::-webkit-details-marker{display:none}
 .inner{display:grid;gap:12px;margin-top:10px}
-.note{font-size:13px;color:var(--mute);margin:-4px 0 0}
+.note{font-size:13px;color:var(--mute);margin:0}
 .chk{display:flex;gap:10px;align-items:center;font-weight:500;font-size:15px;color:var(--ink);text-transform:none;letter-spacing:0}
 .chk input{width:22px;height:22px;min-height:0;accent-color:var(--acc)}
 .cmp{font-weight:600;padding:14px 18px;border-radius:18px;background:var(--soft);text-align:center}
 .cmp.ok{color:var(--ok)}.cmp.no{color:var(--warn)}
+.btn{border:0;background:var(--acc);color:var(--acc-ink);font-weight:600;padding:13px 18px;border-radius:14px;font-size:16px}
+.btn.ghost{background:var(--soft);color:var(--acc)}
+.h{font-size:28px;font-weight:800;letter-spacing:-.03em;margin:4px 0 0;line-height:1.1}
+.lead{margin:0;color:var(--mute)}
 
-.fact{min-height:78vh;display:grid;place-content:center;text-align:center;padding:60px 20px}
+.list{background:var(--soft);border-radius:22px;overflow:hidden}
+.list>div{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.list>div:last-child{border:0}
+.list b{font-weight:600;flex:1}
+.list span{font-size:14px;color:var(--mute);text-align:right}
+.tag{font-style:normal;flex:none;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.t-no{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.t-mid{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.t-ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.list .x{border:0;background:none;color:var(--mute);font-size:20px;padding:4px 8px}
+.steps{counter-reset:s;display:grid;gap:10px}
+.steps div{background:var(--soft);border-radius:20px;padding:16px 16px 16px 58px;position:relative}
+.steps div::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-weight:800;text-align:center;line-height:28px;font-size:14px}
+.steps b{display:block}
+.steps p{margin:2px 0 0;color:var(--mute);font-size:15px}
+
+.fact{min-height:72vh;display:grid;place-content:center;text-align:center;padding:60px 20px}
 .fact.alt{background:var(--soft)}
-.fact b{display:block;font-size:clamp(72px,22vw,180px);line-height:1;letter-spacing:-.05em;font-weight:800;
+.fact b{display:block;font-size:clamp(68px,21vw,170px);line-height:1;letter-spacing:-.05em;font-weight:800;
  background:linear-gradient(120deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .fact p{font-size:clamp(22px,4vw,34px);font-weight:700;letter-spacing:-.02em;margin:14px 0 6px}
 .fact small{color:var(--mute);font-size:15px}
 footer{text-align:center;font-size:12px;color:var(--mute);padding:28px 20px 40px}
 
-/* Scroll-Effekte */
 .rv{opacity:0;transform:translateY(40px) scale(.97);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
 .fact b{transform:scale(calc(.8 + var(--p,1)*.2));opacity:calc(.3 + var(--p,1)*.7)}
 .hero h1,.hero p{animation:up 1s cubic-bezier(.2,.8,.2,1) both}.hero p{animation-delay:.15s}
 @keyframes up{from{opacity:0;transform:translateY(24px)}}
-@media(max-width:340px){.row{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.fact b{transform:none;opacity:1}.hero h1,.hero p{animation:none}.bars i{transition:none}}
+@media(max-width:340px){.row,.row3{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.fact b{transform:none;opacity:1}.hero h1,.hero p,.panel{animation:none}.bars i{transition:none}}
 </style>
 </head>
 <body>
-<nav class="bar"><div><i>Fr</i>Was kostet's wirklich?<a href="#rechner">Rechnen</a></div></nav>
+<nav class="bar"><div><i>Fr</i>Was kostet's wirklich?</div></nav>
 
 <header class="hero">
  <h1>Was kostet's wirklich?</h1>
- <p>Dein Paket aus dem Ausland. Ohne Überraschung.</p>
+ <p>Einkaufen im Ausland. Ohne Überraschung.</p>
 </header>
 
-<main class="tool" id="rechner">
- <section class="res" aria-live="polite">
+<div class="tabs" role="tablist" aria-label="Bereiche">
+ <button role="tab" data-t="paket" aria-selected="true">Paket</button>
+ <button role="tab" data-t="reise" aria-selected="false">Reise</button>
+ <button role="tab" data-t="erlaubt" aria-selected="false">Erlaubt?</button>
+ <button role="tab" data-t="shops" aria-selected="false">Shops</button>
+ <button role="tab" data-t="retoure" aria-selected="false">Retoure</button>
+ <button role="tab" data-t="merk" aria-selected="false">Merkliste</button>
+</div>
+
+<main class="tool">
+
+<!-- 1 Paket -->
+<section class="panel" id="p-paket" role="tabpanel">
+ <div class="res" aria-live="polite">
   <small>Endpreis</small>
   <div class="total" id="total">CHF 0.00</div>
   <p class="sum" id="sum"></p>
   <div class="bars" id="bars"></div>
   <div class="legend" id="legend"></div>
   <details><summary>Details</summary><div class="lines" id="lines"></div></details>
- </section>
-
+ </div>
  <form class="card" id="f" autocomplete="off">
   <div class="row">
    <label>Preis<span class="money"><input id="price" inputmode="decimal" value="120"><em class="cur">EUR</em></span></label>
@@ -112,6 +151,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:28px 20px 40px
   </div>
   <div class="seg" role="radiogroup" aria-label="Herkunft"><label><input type="radio" name="origin" value="eu" checked>EU</label><label><input type="radio" name="origin" value="other">Rest der Welt</label></div>
   <label id="otherwrap" hidden>Gebühr<span class="money"><input id="otherfee" inputmode="decimal" value="0"><em>CHF</em></span></label>
+  <label>Preis in der Schweiz<span class="money"><input id="swiss" inputmode="decimal" value="" placeholder="zum Vergleich"><em>CHF</em></span></label>
   <details>
    <summary>Mehr Optionen</summary>
    <div class="inner">
@@ -121,32 +161,113 @@ footer{text-align:center;font-size:12px;color:var(--mute);padding:28px 20px 40px
      <label>Zoll<span class="money"><input id="duty" inputmode="decimal" value="0"><em>CHF</em></span></label>
     </div>
     <p class="note" id="ratenote"></p>
-    <label>Preis in der Schweiz<span class="money"><input id="swiss" inputmode="decimal" value="" placeholder="Vergleich"><em>CHF</em></span></label>
     <label class="chk"><input type="checkbox" id="swissvat">MWST schon im Shop bezahlt</label>
    </div>
   </details>
  </form>
  <div class="cmp" id="cmp" hidden></div>
+ <button class="btn ghost" id="save" type="button">☆ Auf die Merkliste</button>
+</section>
+
+<!-- 2 Reise -->
+<section class="panel" id="p-reise" role="tabpanel" hidden>
+ <div class="res" aria-live="polite">
+  <small>Abgaben an der Grenze</small>
+  <div class="total" id="rTotal">CHF 0.00</div>
+  <p class="sum" id="rSum"></p>
+  <details><summary>Details</summary><div class="lines" id="rLines"></div></details>
+ </div>
+ <form class="card" id="rf" autocomplete="off">
+  <div class="row">
+   <label>Personen<input id="rP" inputmode="numeric" value="2"></label>
+   <label>Davon ab 17<input id="rA" inputmode="numeric" value="2"></label>
+  </div>
+  <label>Einkäufe total<span class="money"><input id="rV" inputmode="decimal" value="250"><em>CHF</em></span></label>
+  <div class="row3">
+   <label>Fleisch<span class="money"><input id="rM" inputmode="decimal" value="0"><em>kg</em></span></label>
+   <label>Wein, Bier<span class="money"><input id="rW" inputmode="decimal" value="0"><em>l</em></span></label>
+   <label>Schnaps<span class="money"><input id="rS" inputmode="decimal" value="0"><em>l</em></span></label>
+  </div>
+  <details>
+   <summary>Butter, Öl, Zigaretten</summary>
+   <div class="inner">
+    <div class="row3">
+     <label>Butter, Rahm<span class="money"><input id="rB" inputmode="decimal" value="0"><em>kg</em></span></label>
+     <label>Öl, Fett<span class="money"><input id="rO" inputmode="decimal" value="0"><em>kg</em></span></label>
+     <label>Zigaretten<span class="money"><input id="rC" inputmode="numeric" value="0"><em>Stk</em></span></label>
+    </div>
+   </div>
+  </details>
+ </form>
+ <div class="list" id="rFree"></div>
+ <p class="note">Pro Person und Tag. Alkohol und Tabak ab 17. Ein Einzelstück über CHF 150 ist immer steuerpflichtig. Richtwert ohne MWST auf dem Zoll. Quelle: <a href="https://www.bazg.admin.ch/de/freimengen-lebensmittel-alkohol-tabak">BAZG Freimengen</a>, <a href="https://www.bazg.admin.ch/bazg/de/home/information-private/reisen-und-einkaufen--freimengen-und-wertfreigrenze/einfuhr-in-die-schweiz/wertfreigrenze.html">BAZG Wertfreigrenze</a>. Anmelden: <a href="https://www.bazg.admin.ch/de/quickzoll-app-waren-anmelden-private">QuickZoll-App</a>.</p>
+</section>
+
+<!-- 3 Erlaubt? -->
+<section class="panel" id="p-erlaubt" role="tabpanel" hidden>
+ <h2 class="h">Darf ich das?</h2>
+ <input id="q" type="search" placeholder="Suchen, z.B. Messer" aria-label="Ware suchen">
+ <div class="list" id="ban"></div>
+ <p class="note">Kurzüberblick, ohne Gewähr. Verbindlich: <a href="https://www.bazg.admin.ch/de/verbote-beschraenkungen-und-bewilligungen">BAZG Verbote und Bewilligungen</a>, <a href="https://www.bazg.admin.ch/de/medikamente-import-schweiz-mengen-abgaben">BAZG Medikamente</a>.</p>
+</section>
+
+<!-- 4 Shops -->
+<section class="panel" id="p-shops" role="tabpanel" hidden>
+ <h2 class="h">Schon mit Schweizer MWST</h2>
+ <p class="lead">Diese Shops verrechnen die MWST an der Kasse. Keine Gebühr beim Empfang.</p>
+ <div class="list" id="shops"></div>
+ <button class="btn" id="useShop" type="button">Im Rechner übernehmen</button>
+ <p class="note">Auswahl aus der <a href="https://www.estv2.admin.ch/versandhaendler/public/Versandhaendler_Plattformbetreiber_Publikation.pdf">ESTV-Liste vom 15.12.2026</a> (über 400 Firmen). Bei Marktplätzen gilt es nur, wenn die Plattform selbst die MWST verrechnet. Im Zweifel: Steht «inkl. Schweizer MWST» an der Kasse?</p>
+</section>
+
+<!-- 5 Retoure -->
+<section class="panel" id="p-retoure" role="tabpanel" hidden>
+ <h2 class="h">Zurückgeschickt?</h2>
+ <p class="lead">So bekommst du Geld zurück.</p>
+ <div class="steps">
+  <div><b>Ausländische MWST</b><p>Holst du beim Shop zurück, nicht beim Zoll.</p></div>
+  <div><b>Schweizer MWST und Zoll</b><p>Gibt's zurück, wenn die Ware unverändert an den Absender zurückgeht. Innert 3 Jahren.</p></div>
+  <div><b>Antrag stellen</b><p>Nur zurückschicken reicht nicht. Beim Paketdienst Rückerstattung verlangen.</p></div>
+  <div><b>Belege aufheben</b><p>Rechnung, Verzollungsbeleg und Rücksende-Quittung.</p></div>
+ </div>
+ <p class="note">Quelle: <a href="https://www.bazg.admin.ch/en/foreign-returned-goods-import-duties-reimbursement">BAZG Rückwaren</a>, <a href="https://bazg.admin.ch/bazg/de/home/information-private/interneteinkauf--post--und-kuriersendungen/einfuhr-in-die-schweiz/rueckerstattung-der-auslaendischen-mehrwertsteuer.html">BAZG ausländische MWST</a>. Ob der Paketdienst seine Gebühr zurückgibt, entscheidet er selbst.</p>
+</section>
+
+<!-- 6 Merkliste -->
+<section class="panel" id="p-merk" role="tabpanel" hidden>
+ <h2 class="h">Merkliste</h2>
+ <p class="lead">Ausland gegen Schweiz, gespeichert auf diesem Gerät.</p>
+ <div class="list" id="favs"></div>
+</section>
 </main>
 
 <section class="fact alt"><div class="rv"><b>8,1&nbsp;%</b><p>MWST auf Ware und Versand.</p><small>2,6 % für Essen und Bücher · <a href="https://www.bazg.admin.ch/de/empfangen-von-briefen-und-paketen">BAZG</a></small></div></section>
-<section class="fact"><div class="rv"><b>CHF&nbsp;5</b><p>Bis hier zahlst du nichts.</p><small>Gilt für MWST und Zoll zusammen · <a href="https://www.bazg.admin.ch/de/empfangen-von-briefen-und-paketen">BAZG</a></small></div></section>
+<section class="fact"><div class="rv"><b>CHF&nbsp;150</b><p>Pro Person und Tag frei.</p><small>Gilt beim Einkauf auf der Reise · <a href="https://www.bazg.admin.ch/bazg/de/home/information-private/reisen-und-einkaufen--freimengen-und-wertfreigrenze/einfuhr-in-die-schweiz/wertfreigrenze.html">BAZG</a></small></div></section>
 <section class="fact alt"><div class="rv"><b>+&nbsp;CHF&nbsp;13</b><p>Gebühr der Post fürs Verzollen.</p><small>Plus 3 % des Werts, aus der EU · <a href="https://www.post.ch/de/empfangen/importverzollung">Post</a> · <a href="https://mydhl.express.dhl/ch/de/help-and-support/customs-clearance-advice/duties-and-taxes/customs-information-for-private-customers.html">DHL</a></small></div></section>
 
 <footer>Stand Dezember 2026 · ohne Gewähr · Kurse EZB · <a href="https://github.com/seraphinschweizer-sys/was-kostets-wirklich">Code</a></footer>
 
 <script>
 {
-const R={vatStd:.081,vatRed:.026,minCollected:5,vatFee:.081,postEU:13,postOther:16,postPct:.03,postMax:70,dhlPct:.02,dhlMin:3,dePkgBase:13,dePkgPct:.03,dePkgMax:100};
-const CUR=[["CHF","Franken",1],["EUR","Euro",.93],["USD","Dollar",.80],["GBP","Pfund",1.07],["CNY","Yuan",.11]];
-const CAR=[["post","Post","Post"],["dhlx","DHL Express","DHL Express"],["depkg","DHL Paket (DE)","DHL Paket"],["other","Andere","Paketdienst"]];
-const rates=Object.fromEntries(CUR.map(c=>[c[0],c[2]]));
-let live=false;
 const $=id=>document.getElementById(id);
 const num=v=>{const n=parseFloat(String(v).replace(/['’\s]/g,"").replace(",","."));return isFinite(n)&&n>0?n:0};
 const r5=v=>Math.round(v*20)/20;
 const chf=v=>"CHF "+v.toFixed(2);
-$("currency").innerHTML=CUR.map(c=>'<option value="'+c[0]+'"'+(c[0]=="EUR"?" selected":"")+'>'+c[0]+'</option>').join("");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* Tabs */
+const tabs=[...document.querySelectorAll(".tabs button")];
+function show(t){tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.t==t));document.querySelectorAll(".panel").forEach(p=>p.hidden=p.id!="p-"+t);if(t=="merk")renderFavs();history.replaceState(null,"","#"+t)}
+tabs.forEach(b=>b.onclick=()=>{show(b.dataset.t);b.scrollIntoView({inline:"nearest",block:"nearest"})});
+const h0=location.hash.slice(1);if(tabs.some(b=>b.dataset.t==h0))show(h0);
+
+/* 1 Paket: Regeln BAZG, Post, DHL */
+const R={vatStd:.081,vatRed:.026,minCollected:5,vatFee:.081,postEU:13,postOther:16,postPct:.03,postMax:70,dhlPct:.02,dhlMin:3,dePkgBase:13,dePkgPct:.03,dePkgMax:100};
+const CUR=[["CHF",1],["EUR",.93],["USD",.80],["GBP",1.07],["CNY",.11]];
+const CAR=[["post","Post","Post"],["dhlx","DHL Express","DHL Express"],["depkg","DHL Paket (DE)","DHL Paket"],["other","Andere","Paketdienst"]];
+const rates=Object.fromEntries(CUR);
+let live=false,last={};
+$("currency").innerHTML=CUR.map(c=>'<option'+(c[0]=="EUR"?" selected":"")+'>'+c[0]+'</option>').join("");
 $("carrier").innerHTML=CAR.map(c=>'<option value="'+c[0]+'">'+c[1]+'</option>').join("");
 const KEY="importkosten-v1";
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)for(const[k,v]of Object.entries(s)){const el=$(k);if(!el)continue;if(el.type=="checkbox")el.checked=v;else el.value=v}if(s&&s.origin)document.querySelector('input[name=origin][value="'+s.origin+'"]').checked=true}catch(e){}
@@ -175,7 +296,8 @@ function calc(){
  $("lines").innerHTML=L.map(l=>'<div><span>'+l[0]+'</span><span>'+chf(l[1])+'</span></div>').join("");
  $("otherwrap").hidden=car!="other";
  const sw=num($("swiss").value),cmp=$("cmp");cmp.hidden=!sw;
- if(sw){const d=sw-total;cmp.className="cmp "+(d>0.04?"ok":d<-0.04?"no":"");cmp.textContent=d>0.04?"Du sparst "+chf(d)+".":d<-0.04?"In der Schweiz "+chf(-d)+" günstiger.":"Gleich teuer."}
+ if(sw){const d=sw-total;cmp.className="cmp "+(d>0.04?"ok":d<-0.04?"no":"");cmp.textContent=d>0.04?"Im Ausland sparst du "+chf(d)+".":d<-0.04?"In der Schweiz "+chf(-d)+" günstiger.":"Gleich teuer."}
+ last={total,sw};
  try{const s={};for(const k of["price","ship","currency","carrier","cat","otherfee","duty","swiss"])s[k]=$(k).value;s.swissvat=$("swissvat").checked;s.origin=origin;localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
 }
 $("f").addEventListener("submit",e=>e.preventDefault());
@@ -184,12 +306,64 @@ $("f").addEventListener("change",e=>{if(e.target.id=="currency")setRateField();c
 setRateField();calc();
 fetch("https://api.frankfurter.dev/v1/latest?base=CHF&symbols=EUR,USD,GBP,CNY").then(r=>r.json()).then(d=>{for(const[k,v]of Object.entries(d.rates))if(v>0)rates[k]=1/v;live=d.date;setRateField();calc()}).catch(()=>{});
 
-// Scroll-Effekte: Einblenden und Zoom der grossen Zahlen
+/* 6 Merkliste */
+const FK="importkosten-favs";
+const getFavs=()=>{try{return JSON.parse(localStorage.getItem(FK)||"[]")}catch(e){return[]}};
+const setFavs=a=>{try{localStorage.setItem(FK,JSON.stringify(a))}catch(e){}};
+$("save").onclick=()=>{const name=prompt("Name für die Merkliste:","Artikel "+(getFavs().length+1));if(!name)return;const a=getFavs();a.unshift({n:name.slice(0,60),t:last.total,s:last.sw||0});setFavs(a);$("save").textContent="✓ Gespeichert";setTimeout(()=>$("save").textContent="☆ Auf die Merkliste",1500)};
+function renderFavs(){const a=getFavs();$("favs").innerHTML=a.length?a.map((f,i)=>{const d=f.s?f.s-f.t:null;return'<div><b>'+esc(f.n)+'</b><span>'+chf(f.t)+(f.s?'<br>CH '+chf(f.s):'')+'</span>'+(d===null?'':'<em class="tag '+(d>0.04?'t-ok':'t-mid')+'">'+(d>0.04?'spart '+d.toFixed(0):'CH billiger')+'</em>')+'<button class="x" data-i="'+i+'" aria-label="Löschen">×</button></div>'}).join(""):'<div><span style="text-align:left">Noch leer. Im Tab «Paket» auf ☆ tippen.</span></div>'}
+$("favs").onclick=e=>{const i=e.target.dataset.i;if(i==null)return;const a=getFavs();a.splice(+i,1);setFavs(a);renderFavs()};
+
+/* 2 Reise: Freimengen und Zollsätze BAZG (Stand 2025) */
+function reise(){
+ const P=Math.max(1,Math.round(num($("rP").value))),A=Math.min(P,Math.round(num($("rA").value)));
+ const V=num($("rV").value),items=[
+  ["Fleisch",num($("rM").value),1*P,"kg",x=>x*(x>10?23:17)],
+  ["Butter, Rahm",num($("rB").value),1*P,"kg",null],
+  ["Öl, Fett",num($("rO").value),5*P,"kg",null],
+  ["Wein, Bier (bis 18 %)",num($("rW").value),5*A,"l",x=>x*2],
+  ["Schnaps (über 18 %)",num($("rS").value),1*A,"l",x=>x*15],
+  ["Zigaretten",num($("rC").value),250*A,"Stk",x=>x*.25]];
+ const free=150*P,vat=V>free?r5(V*R.vatStd):0;
+ let duty=0,unknown=false;const L=[];
+ $("rFree").innerHTML=items.filter(i=>i[1]>0||i[0]=="Fleisch").map(([n,q,f,u,fn])=>{const ex=Math.max(0,q-f);let d=0;if(ex>0){if(fn){d=r5(fn(ex));duty+=d;L.push(["Zoll "+n,d])}else unknown=true}
+  return'<div><b>'+n+'</b><span>frei '+(+f.toFixed(1))+' '+u+'</span><em class="tag '+(ex>0?'t-mid':'t-ok')+'">'+(ex>0?'+'+(+ex.toFixed(1))+' '+u:'frei')+'</em></div>'}).join("");
+ L.unshift(["MWST ("+(V>free?"über":"unter")+" CHF "+free+")",vat]);L.push(["Total",vat+duty]);
+ const tot=vat+duty;
+ $("rTotal").textContent=chf(tot);
+ $("rSum").textContent=tot==0&&!unknown?"Alles frei. Kein Anmelden nötig.":"Vorher in der QuickZoll-App anmelden."+(unknown?" Butter/Öl über Freimenge: Betrag dort.":"");
+ $("rLines").innerHTML=L.map(l=>'<div><span>'+l[0]+'</span><span>'+chf(l[1])+'</span></div>').join("");
+}
+$("rf").addEventListener("input",reise);$("rf").addEventListener("submit",e=>e.preventDefault());reise();
+
+/* 3 Erlaubt? Quelle BAZG */
+const BAN=[
+ ["Fälschungen (Marken, Uhren, Taschen)","no","Verboten","werden eingezogen"],
+ ["Drogen, Betäubungsmittel","no","Verboten",""],
+ ["Dopingmittel","no","Verboten","keine Freimenge"],
+ ["Fleisch, Milch von ausserhalb EU","no","Verboten","tierische Produkte nur aus EU, IS, NO"],
+ ["Geschützte Tiere, Pflanzen (Elfenbein, Korallen)","no","Verboten","Artenschutz"],
+ ["Waffen, Munition","mid","Bewilligung",""],
+ ["Messer, Schlagstöcke","mid","Bewilligung","teils ganz verboten"],
+ ["Pfefferspray, Elektroschocker","mid","Bewilligung","teils ganz verboten"],
+ ["Feuerwerk","mid","Bewilligung",""],
+ ["Medikamente","mid","Monatsbedarf","nur für dich selbst"],
+ ["Tiere, Haustiere","mid","Bedingungen","Tierarzt-Papiere"],
+ ["Bargeld ab CHF 10'000","mid","Angeben","auf Nachfrage"],
+ ["Kleider, Elektronik, Bücher","ok","Erlaubt","MWST beachten"]];
+function ban(){const q=$("q").value.trim().toLowerCase();$("ban").innerHTML=BAN.filter(b=>!q||(b[0]+b[3]).toLowerCase().includes(q)).map(b=>'<div><b>'+b[0]+(b[3]?'<br><small style="color:var(--mute);font-weight:400">'+b[3]+'</small>':'')+'</b><em class="tag t-'+b[1]+'">'+b[2]+'</em></div>').join("")||'<div><span style="text-align:left">Nichts gefunden. Frag beim BAZG nach.</span></div>'}
+$("q").addEventListener("input",ban);ban();
+
+/* 4 Shops: ESTV-Liste 15.12.2026 */
+const SHOPS=[["Zalando","seit 2019"],["Amazon","bei «Verkauf durch Amazon»"],["About You","seit 2018"],["eBay","seit 2025"],["MediaMarkt","Plattform, seit 2026"],["Decathlon","seit 2025"],["LEGO BrickLink","seit 2025"]];
+$("shops").innerHTML=SHOPS.map(s=>'<div><b>'+s[0]+'<br><small style="color:var(--mute);font-weight:400">'+s[1]+'</small></b><em class="tag t-ok">MWST inkl.</em></div>').join("");
+$("useShop").onclick=()=>{$("swissvat").checked=true;$("f").querySelector("details").open=true;calc();show("paket");scrollTo({top:$("p-paket").offsetTop-120})};
+
+/* Scroll-Effekte */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("in")}),{threshold:.25});
 document.querySelectorAll(".rv").forEach(el=>io.observe(el));
-const bigs=[...document.querySelectorAll(".fact b")];
-let tick=false;
-function onScroll(){tick=false;const h=innerHeight;for(const b of bigs){const r=b.getBoundingClientRect(),mid=r.top+r.height/2,p=1-Math.min(Math.abs(mid-h/2)/(h*.6),1);b.style.setProperty("--p",p.toFixed(3))}}
+const bigs=[...document.querySelectorAll(".fact b")];let tick=false;
+function onScroll(){tick=false;const h=innerHeight;for(const b of bigs){const r=b.getBoundingClientRect(),p=1-Math.min(Math.abs(r.top+r.height/2-h/2)/(h*.6),1);b.style.setProperty("--p",p.toFixed(3))}}
 addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 }
 </script>
