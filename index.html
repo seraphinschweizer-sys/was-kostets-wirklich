@@ -4,195 +4,144 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Was kostet's wirklich?</title>
-<meta name="claude:search" content="Importkosten-Rechner für Onlinebestellungen aus dem Ausland in die Schweiz. Man gibt Preis, Versand, Währung und Paketdienst ein und sieht den Endpreis mit Einfuhr-MWST und Verzollungsgebühr. Rote Schweizer Website mit Rechner, Erklärung und Gebührentabelle, ähnlich einem Zollgebühren-Rechner.">
-<link rel="icon" href="data:image/png;base64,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">
+<meta name="description" content="Importkosten-Rechner Schweiz: Endpreis deiner Auslandsbestellung mit Einfuhr-MWST und Verzollungsgebühr.">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='34' text-anchor='middle' fill='%23fff'%3EFr%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--red:#d92841;--redd:#b51d33;--tape:#ffc85a;--bg:light-dark(#ffffff,#121214);--card:light-dark(#ffffff,#1c1c20);--soft:light-dark(#f5f5f7,#19191c);--ink:light-dark(#141418,#f2f2f4);--mute:light-dark(#5d5d66,#a6a6b0);--line:light-dark(#e3e3e8,#2e2e34);--ok:light-dark(#0b7a43,#4fd18b);--warn:light-dark(#b35a00,#ffb15c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;
+ --acc:light-dark(#0f766e,#2dd4bf);--acc-ink:light-dark(#fff,#04201d);
+ --bg:light-dark(#f3f5f7,#0d1117);--card:light-dark(#fff,#161b22);--ink:light-dark(#0f172a,#e6edf3);
+ --mute:light-dark(#64748b,#8b98a8);--line:light-dark(#e2e8f0,#2a313c);
+ --hero:light-dark(#0f172a,#10302c);--ok:light-dark(#047857,#34d399);--warn:light-dark(#b45309,#fbbf24)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
-a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-header{background:var(--red);color:#fff}
-nav{display:flex;align-items:center;gap:12px;padding:14px 0;flex-wrap:wrap}
-nav img{width:36px;height:36px;border-radius:9px}
-nav b{font-family:Archivo;font-size:19px;margin-right:auto}
-nav a{text-decoration:none;font-weight:500;padding:8px 10px;border-radius:8px}
-nav a:hover,nav a:focus-visible{background:#ffffff26}
-.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;padding:36px 0 56px;align-items:start}
-.hero h1{font-size:clamp(34px,5vw,52px);font-weight:800}
-.hero h1+p{font-size:17px;max-width:46ch;opacity:.95}
-.big{margin-top:28px;background:#fff;color:#141418;border-radius:20px;padding:22px 24px;box-shadow:0 18px 40px #0003}
-.big small{color:#5d5d66;font-size:14px}
-.big .total{font:800 clamp(40px,6vw,58px)/1 Archivo;margin:6px 0 8px;font-variant-numeric:tabular-nums}
-.big .sum{font-size:14px;color:#5d5d66;margin:0}
-.bars{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:16px 0 8px;background:#eee}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+a{color:var(--acc)}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px;display:grid;gap:14px}
+h1{font-size:22px;font-weight:800;margin:4px 0 2px;display:flex;align-items:center;gap:10px}
+h1 i{width:30px;height:30px;border-radius:8px;background:var(--acc);color:var(--acc-ink);font:800 14px/30px Inter;text-align:center;font-style:normal}
+.sub{margin:0 0 6px;color:var(--mute);font-size:15px}
+.res{background:var(--hero);color:#fff;border-radius:18px;padding:20px 22px}
+.res small{opacity:.7;font-size:13px}
+.total{font:800 clamp(40px,11vw,52px)/1.05 Inter;margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.sum{margin:0;font-size:14px;opacity:.85}
+.bars{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:14px 0 8px;background:#ffffff22}
 .bars i{display:block;transition:width .3s}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#5d5d66}
-.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--c)}
-.calc{background:var(--card);color:var(--ink);border-radius:20px;padding:22px;box-shadow:0 18px 40px #0003;display:grid;gap:16px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-label{display:grid;gap:6px;font-size:14px;font-weight:600}
-input,select{font:16px Inter,sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:46px;width:100%}
-input:focus-visible,select:focus-visible,button:focus-visible,.seg label:focus-within{outline:3px solid var(--tape);outline-offset:2px}
-.money{position:relative}.money input{padding-right:52px}.money em{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--mute);font-size:14px}
-.seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
-.seg label{flex:1;display:block;text-align:center;padding:11px 6px;cursor:pointer;font-weight:500;min-height:44px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;opacity:.9}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;background:var(--c)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:grid;gap:5px;font-size:13px;font-weight:600;color:var(--mute)}
+input,select{font:16px Inter,sans-serif;color:var(--ink);padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);min-height:46px;width:100%}
+input:focus-visible,select:focus-visible,summary:focus-visible,.seg label:focus-within{outline:3px solid var(--acc);outline-offset:1px}
+.money{position:relative}.money input{padding-right:50px}.money em{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--mute);font-size:14px;font-weight:500}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.seg label{flex:1;display:block;text-align:center;padding:11px 6px;cursor:pointer;font-weight:600;font-size:15px;color:var(--ink)}
 .seg input{position:absolute;opacity:0;width:1px;height:1px}
-.seg label:has(input:checked){background:var(--red);color:#fff}
+.seg label:has(input:checked){background:var(--acc);color:var(--acc-ink)}
 [hidden]{display:none!important}
-.hero .note,.note{font-size:13px;max-width:none;opacity:1;color:var(--mute);margin:-6px 0 0}
-.chk{display:flex;gap:10px;align-items:center;font-weight:500;min-height:44px}
-.chk input{width:22px;height:22px;min-height:0;accent-color:var(--red)}
-details{border-top:1px solid var(--line);padding-top:12px}
-summary{cursor:pointer;font-weight:600;min-height:32px}
-.cmp{font-weight:600;padding:12px 14px;border-radius:10px;background:var(--soft)}
+.note{font-size:13px;color:var(--mute);margin:-6px 0 0}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500;font-size:15px;color:var(--ink)}
+.chk input{width:22px;height:22px;min-height:0;accent-color:var(--acc)}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0 18px}
+details[open]{padding-bottom:16px}
+summary{cursor:pointer;font-weight:600;padding:15px 0;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--acc);font-weight:800}
+details[open] summary::after{content:"–"}
+.card details{border:0;padding:0;background:none;border-top:1px solid var(--line);border-radius:0}
+.card details summary{padding:12px 0 0;font-size:15px}
+.card details[open]{padding-bottom:0}
+.inner{display:grid;gap:12px;margin-top:12px}
+.cmp{font-weight:600;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
 .cmp.ok{color:var(--ok)}.cmp.no{color:var(--warn)}
-section{padding:64px 0}
-section h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:22px}
-.lines{display:grid;gap:0;max-width:760px}
-.lines div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.lines div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;font-size:15px}
 .lines div:last-child{font-weight:700;border-bottom:0}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
-.steps article{background:var(--soft);border-radius:16px;padding:20px}
-.steps h3{font-size:20px;margin-bottom:8px}
-.steps p{margin:0;color:var(--mute)}
-.alt{background:var(--soft)}
-.alt .steps article{background:var(--card)}
-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
-th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:14px;color:var(--mute);font-weight:600}
-.app{background:var(--red);color:#fff}
-.app .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
-.app p{max-width:60ch}
-.btn{display:inline-block;background:#fff;color:var(--red);font-weight:700;text-decoration:none;padding:13px 20px;border-radius:12px}
-footer{padding:28px 0;font-size:14px;color:var(--mute)}
-@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.app .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.row{grid-template-columns:minmax(0,1fr)}}
+ul{margin:0;padding-left:18px;display:grid;gap:8px;font-size:15px}
+footer{font-size:12px;color:var(--mute);text-align:center;padding-top:6px}
+@media(max-width:340px){.row{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.bars i{transition:none}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header>
- <div class="wrap">
-  <nav><img src="data:image/png;base64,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" alt=""><b>Was kostet's wirklich?</b><a href="#details">Aufschlüsselung</a><a href="#regeln">So wird gerechnet</a><a href="#gebuehren">Gebühren</a><a href="#app">iPhone-App</a></nav>
-  <div class="hero">
-   <div>
-    <h1>Der echte Preis deiner Auslandsbestellung, bevor du kaufst.</h1>
-    <p>Bei Paketen aus dem Ausland kommen Einfuhr-MWST und die Gebühr des Paketdiensts dazu. Gib deine Bestellung ein und sieh sofort, was du in Franken wirklich bezahlst.</p>
-    <div class="big" aria-live="polite">
-     <small>Endpreis in Franken</small>
-     <div class="total" id="total">CHF 0.00</div>
-     <p class="sum" id="sum"></p>
-     <div class="bars" id="bars"></div>
-     <div class="legend" id="legend"></div>
-    </div>
-   </div>
-   <form class="calc" id="f" autocomplete="off">
+<main>
+ <header>
+  <h1><i>Fr</i>Was kostet's wirklich?</h1>
+  <p class="sub">Endpreis deiner Bestellung aus dem Ausland, mit MWST und Gebühren.</p>
+ </header>
+
+ <section class="res" aria-live="polite">
+  <small>Endpreis</small>
+  <div class="total" id="total">CHF 0.00</div>
+  <p class="sum" id="sum"></p>
+  <div class="bars" id="bars"></div>
+  <div class="legend" id="legend"></div>
+ </section>
+
+ <form class="card" id="f" autocomplete="off">
+  <div class="row">
+   <label>Warenpreis<span class="money"><input id="price" inputmode="decimal" value="120"><em class="cur">EUR</em></span></label>
+   <label>Versand<span class="money"><input id="ship" inputmode="decimal" value="9.90"><em class="cur">EUR</em></span></label>
+  </div>
+  <div class="row">
+   <label>Währung<select id="currency"></select></label>
+   <label>Paketdienst<select id="carrier"></select></label>
+  </div>
+  <div class="seg" role="radiogroup" aria-label="Herkunft"><label><input type="radio" name="origin" value="eu" checked>Aus der EU</label><label><input type="radio" name="origin" value="other">Andere Länder</label></div>
+  <label id="otherwrap" hidden>Gebühr des Paketdiensts<span class="money"><input id="otherfee" inputmode="decimal" value="0"><em>CHF</em></span></label>
+  <details>
+   <summary>Mehr Optionen</summary>
+   <div class="inner">
+    <label>Warenart<select id="cat"><option value="standard">Normal (8,1 %)</option><option value="reduced">Lebensmittel, Bücher, Medikamente (2,6 %)</option></select></label>
     <div class="row">
-     <label>Warenpreis<span class="money"><input id="price" inputmode="decimal" value="120"><em class="cur">EUR</em></span></label>
-     <label>Versandkosten<span class="money"><input id="ship" inputmode="decimal" value="9.90"><em class="cur">EUR</em></span></label>
-    </div>
-    <div class="row">
-     <label>Währung<select id="currency"></select></label>
-     <label><span>Kurs: 1 <span id="curl">EUR</span> in CHF</span><input id="rate" inputmode="decimal"></label>
+     <label><span>Kurs 1 <span id="curl">EUR</span> = CHF</span><input id="rate" inputmode="decimal"></label>
+     <label>Zoll<span class="money"><input id="duty" inputmode="decimal" value="0"><em>CHF</em></span></label>
     </div>
     <p class="note" id="ratenote"></p>
-    <div>
-     <label style="margin-bottom:6px">Herkunft</label>
-     <div class="seg" role="radiogroup" aria-label="Herkunft"><label><input type="radio" name="origin" value="eu" checked>EU</label><label><input type="radio" name="origin" value="other">Übrige Länder</label></div>
-    </div>
-    <div class="row">
-     <label>Paketdienst<select id="carrier"></select></label>
-     <label>Warenart<select id="cat"><option value="standard">Normal (8,1 %)</option><option value="reduced">Lebensmittel, Bücher, Medikamente (2,6 %)</option></select></label>
-    </div>
-    <p class="note" id="carriernote"></p>
-    <label id="otherwrap" hidden>Gebühr des Paketdiensts<span class="money"><input id="otherfee" inputmode="decimal" value="0"><em>CHF</em></span></label>
+    <label>Gleicher Artikel in der Schweiz<span class="money"><input id="swiss" inputmode="decimal" value="" placeholder="zum Vergleich"><em>CHF</em></span></label>
     <label class="chk"><input type="checkbox" id="swissvat">Shop verrechnet die Schweizer MWST schon</label>
-    <details>
-     <summary>Zoll und Vergleich mit dem Schweizer Preis</summary>
-     <div class="row" style="margin-top:12px">
-      <label>Zoll (z.B. Fleisch, Alkohol)<span class="money"><input id="duty" inputmode="decimal" value="0"><em>CHF</em></span></label>
-      <label>Preis in der Schweiz<span class="money"><input id="swiss" inputmode="decimal" value=""><em>CHF</em></span></label>
-     </div>
-    </details>
-    <div class="cmp" id="cmp" hidden></div>
-   </form>
-  </div>
- </div>
-</header>
+   </div>
+  </details>
+ </form>
 
-<section id="details">
- <div class="wrap">
-  <h2>Aufschlüsselung</h2>
+ <div class="cmp" id="cmp" hidden></div>
+
+ <details>
+  <summary>Aufschlüsselung</summary>
   <div class="lines" id="lines"></div>
- </div>
-</section>
+ </details>
 
-<section id="regeln" class="alt">
- <div class="wrap">
-  <h2>So wird gerechnet</h2>
-  <div class="steps">
-   <article><h3>Einfuhr-MWST</h3><p>8,1 % auf Warenpreis, Versand und Zoll. Für Lebensmittel, Bücher und Medikamente gelten 2,6 %.</p></article>
-   <article><h3>Freigrenze CHF 5</h3><p>Betragen MWST und Zoll zusammen höchstens CHF 5, wird nichts erhoben. Dann fällt auch keine Gebühr an.</p></article>
-   <article><h3>Verzollungsgebühr</h3><p>Der Paketdienst streckt die Abgaben vor und verlangt dafür eine Gebühr. Auf diese Gebühr kommen nochmals 8,1 % MWST.</p></article>
-   <article><h3>Shops mit Schweizer MWST</h3><p>Grosse Shops verrechnen die Schweizer MWST oft schon an der Kasse. Dann zahlst du beim Empfang nichts mehr.</p></article>
-  </div>
- </div>
-</section>
+ <details>
+  <summary>So wird gerechnet</summary>
+  <ul>
+   <li>MWST 8,1 % (Lebensmittel, Bücher: 2,6 %) auf Ware + Versand + Zoll.</li>
+   <li>Abgaben bis CHF 5: nichts zu zahlen, keine Gebühr.</li>
+   <li>Post: CHF 13 (EU) / 16 + 3 % des Werts, max. CHF 70. <a href="https://www.post.ch/de/empfangen/importverzollung">post.ch</a></li>
+   <li>DHL Express: 2 % der Abgaben, min. CHF 3. DHL Paket (DE): CHF 13 + 3 %. <a href="https://mydhl.express.dhl/ch/de/help-and-support/customs-clearance-advice/duties-and-taxes/customs-information-for-private-customers.html">dhl.com</a></li>
+   <li>Auf jede Gebühr kommen 8,1 % MWST. Regeln: <a href="https://www.bazg.admin.ch/de/empfangen-von-briefen-und-paketen">BAZG</a></li>
+  </ul>
+ </details>
 
-<section id="gebuehren">
- <div class="wrap">
-  <h2>Gebühren der Paketdienste</h2>
-  <table class="stack">
-   <thead><tr><th>Paketdienst</th><th>Gebühr (zzgl. 8,1 % MWST)</th><th>Quelle</th></tr></thead>
-   <tbody>
-    <tr><td>Post (auch Temu, AliExpress, Shein)</td><td>CHF 13 aus der EU, CHF 16 aus übrigen Ländern, plus 3 % des Warenwerts, höchstens CHF 70</td><td><a href="https://www.post.ch/de/empfangen/importverzollung">post.ch</a></td></tr>
-    <tr><td>DHL Express</td><td>Vorlageprovision 2 % der Abgaben, mindestens CHF 3</td><td><a href="https://mydhl.express.dhl/ch/de/help-and-support/customs-clearance-advice/duties-and-taxes/customs-information-for-private-customers.html">dhl.com</a></td></tr>
-    <tr><td>DHL Paket aus Deutschland</td><td>CHF 13 plus 3 % des Warenwerts (höchstens CHF 100)</td><td><a href="https://mydhl.express.dhl/ch/de/help-and-support/customs-clearance-advice/duties-and-taxes/customs-information-for-private-customers.html">dhl.com</a></td></tr>
-    <tr><td>Andere (UPS, FedEx …)</td><td>Eigenen Betrag eintragen</td><td></td></tr>
-   </tbody>
-  </table>
-  <p class="note" style="margin-top:14px">Stand Dezember 2026. Regeln zur MWST: <a href="https://www.bazg.admin.ch/de/empfangen-von-briefen-und-paketen">BAZG</a>.</p>
- </div>
-</section>
-
-<section id="app" class="app">
- <div class="wrap">
-  <div>
-   <h2>Auch als iPhone-App</h2>
-   <p>Derselbe Rechner als native App für iPhone und iPad, gebaut mit SwiftUI. Den Code kannst du in Xcode öffnen und auf deinem iPhone starten.</p>
-  </div>
-  <a class="btn" href="https://github.com/seraphinschweizer-sys/was-kostets-wirklich">Code auf GitHub</a>
- </div>
-</section>
-
-<footer><div class="wrap">Alle Angaben ohne Gewähr. Massgebend ist die Rechnung des Paketdiensts. Wechselkurse: EZB-Referenzkurse über frankfurter.dev, sonst Richtwerte.</div></footer>
+ <footer>Stand Dezember 2026, ohne Gewähr. Kurse: EZB via frankfurter.dev. <a href="https://github.com/seraphinschweizer-sys/was-kostets-wirklich">Code</a></footer>
+</main>
 
 <script>
 {
 const R={vatStd:.081,vatRed:.026,minCollected:5,vatFee:.081,postEU:13,postOther:16,postPct:.03,postMax:70,dhlPct:.02,dhlMin:3,dePkgBase:13,dePkgPct:.03,dePkgMax:100};
-const CUR=[["CHF","Schweizer Franken",1],["EUR","Euro",.93],["USD","US-Dollar",.80],["GBP","Britisches Pfund",1.07],["CNY","Chinesischer Yuan",.11]];
-const CAR=[
- ["post","Post (auch Temu, AliExpress, Shein)","Post","CHF 13 (EU) bzw. CHF 16 plus 3 % des Warenwerts, höchstens CHF 70, zuzüglich MWST."],
- ["dhlx","DHL Express","DHL Express","Vorlageprovision 2 %, mindestens CHF 3, zuzüglich MWST. Ohne ZAZ-Konto kann DHL zusätzliche Gebühren verlangen."],
- ["depkg","DHL Paket aus Deutschland","DHL Paket","CHF 13 plus 3 % des Warenwerts (höchstens CHF 100), zuzüglich MWST."],
- ["other","Anderer (UPS, FedEx …)","Paketdienst","Die Gebühr ist je nach Firma verschieden. Trag sie selbst ein, falls du sie kennst."]];
+const CUR=[["CHF","Franken",1],["EUR","Euro",.93],["USD","Dollar",.80],["GBP","Pfund",1.07],["CNY","Yuan",.11]];
+const CAR=[["post","Post / Temu","Post"],["dhlx","DHL Express","DHL Express"],["depkg","DHL Paket (DE)","DHL Paket"],["other","Anderer (UPS …)","Paketdienst"]];
 const rates=Object.fromEntries(CUR.map(c=>[c[0],c[2]]));
 let live=false;
 const $=id=>document.getElementById(id);
 const num=v=>{const n=parseFloat(String(v).replace(/['’\s]/g,"").replace(",","."));return isFinite(n)&&n>0?n:0};
 const r5=v=>Math.round(v*20)/20;
 const chf=v=>"CHF "+v.toFixed(2);
-$("currency").innerHTML=CUR.map(c=>'<option value="'+c[0]+'"'+(c[0]=="EUR"?" selected":"")+'>'+c[0]+", "+c[1]+'</option>').join("");
+$("currency").innerHTML=CUR.map(c=>'<option value="'+c[0]+'"'+(c[0]=="EUR"?" selected":"")+'>'+c[0]+" "+c[1]+'</option>').join("");
 $("carrier").innerHTML=CAR.map(c=>'<option value="'+c[0]+'">'+c[1]+'</option>').join("");
 const KEY="importkosten-v1";
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)for(const[k,v]of Object.entries(s)){const el=$(k);if(!el)continue;if(el.type=="checkbox")el.checked=v;else el.value=v}if(s&&s.origin)document.querySelector('input[name=origin][value="'+s.origin+'"]').checked=true}catch(e){}
-function setRateField(){const c=$("currency").value;$("curl").textContent=c;document.querySelectorAll(".cur").forEach(e=>e.textContent=c);$("rate").value=rates[c].toFixed(4);$("rate").disabled=c=="CHF";$("ratenote").textContent=c=="CHF"?"":(live?"Tageskurs der EZB vom "+live+". Du kannst ihn ändern.":"Richtwert. Du kannst den Kurs anpassen.")}
+function setRateField(){const c=$("currency").value;$("curl").textContent=c;document.querySelectorAll(".cur").forEach(e=>e.textContent=c);$("rate").value=rates[c].toFixed(4);$("rate").disabled=c=="CHF";$("ratenote").textContent=c=="CHF"?"":(live?"Tageskurs vom "+live+".":"Richtwert, anpassbar.")}
 function calc(){
  const c=$("currency").value,rate=c=="CHF"?1:num($("rate").value);
  const goods=num($("price").value)*rate,ship=num($("ship").value)*rate;
@@ -209,16 +158,15 @@ function calc(){
    fee=r5(fee);feeVat=r5(fee*R.vatFee)}}
  const extra=duty+vat+fee+feeVat,total=goods+ship+extra,carName=CAR.find(x=>x[0]==car)[2];
  $("total").textContent=chf(total);
- $("sum").textContent=swissVat?"Der Shop verrechnet die Schweizer MWST schon. Beim Empfang zahlst du nichts mehr.":below?"Die Abgaben betragen höchstens CHF 5 und werden nicht erhoben. Keine Zusatzkosten.":goods+ship>0?"Davon "+chf(extra)+" Zusatzkosten, "+Math.round(extra/(goods+ship)*100)+" % mehr als der Bestellpreis.":"Gib den Preis deiner Bestellung ein.";
- const parts=[["Ware",goods,"#3a3a44"],["Versand",ship,"#8a8a96"],["Zoll",duty,"#7b4bd6"],["MWST",vat,"#d92841"],["Gebühr + MWST",fee+feeVat,"#ffb020"]].filter(p=>p[1]>0);
+ $("sum").textContent=swissVat?"MWST schon bezahlt, beim Empfang nichts mehr.":below?"Abgaben unter CHF 5: keine Zusatzkosten.":goods+ship>0?"+ "+chf(extra)+" Zusatzkosten ("+Math.round(extra/(goods+ship)*100)+" %)":"Preis eingeben.";
+ const parts=[["Ware",goods,"#94a3b8"],["Versand",ship,"#64748b"],["Zoll",duty,"#a78bfa"],["MWST",vat,"#2dd4bf"],["Gebühr",fee+feeVat,"#fbbf24"]].filter(p=>p[1]>0);
  $("bars").innerHTML=parts.map(p=>'<i style="width:'+(p[1]/total*100)+'%;background:'+p[2]+'"></i>').join("");
- $("legend").innerHTML=parts.map(p=>'<span style="--c:'+p[2]+'">'+p[0]+" "+chf(p[1])+'</span>').join("");
- const L=[["Warenpreis",goods],["Versand",ship]];if(duty>0)L.push(["Zoll",duty]);L.push(["Einfuhr-MWST",vat],["Verzollungsgebühr "+carName,fee],["MWST auf Gebühr",feeVat],["Endpreis",total]);
+ $("legend").innerHTML=parts.map(p=>'<span style="--c:'+p[2]+'">'+p[0]+" "+p[1].toFixed(2)+'</span>').join("");
+ const L=[["Warenpreis",goods],["Versand",ship]];if(duty>0)L.push(["Zoll",duty]);L.push(["Einfuhr-MWST",vat],["Gebühr "+carName,fee],["MWST auf Gebühr",feeVat],["Endpreis",total]);
  $("lines").innerHTML=L.map(l=>'<div><span>'+l[0]+'</span><span>'+chf(l[1])+'</span></div>').join("");
- $("carriernote").textContent=CAR.find(x=>x[0]==car)[3];
  $("otherwrap").hidden=car!="other";
  const sw=num($("swiss").value),cmp=$("cmp");cmp.hidden=!sw;
- if(sw){const d=sw-total;cmp.className="cmp "+(d>0.04?"ok":d<-0.04?"no":"");cmp.textContent=d>0.04?"Im Ausland sparst du "+chf(d)+".":d<-0.04?"Kauf lieber in der Schweiz, du sparst "+chf(-d)+".":"Beide Preise sind gleich hoch."}
+ if(sw){const d=sw-total;cmp.className="cmp "+(d>0.04?"ok":d<-0.04?"no":"");cmp.textContent=d>0.04?"Im Ausland sparst du "+chf(d)+".":d<-0.04?"In der Schweiz kaufen: "+chf(-d)+" günstiger.":"Beide Preise sind gleich."}
  try{const s={};for(const k of["price","ship","currency","carrier","cat","otherfee","duty","swiss"])s[k]=$(k).value;s.swissvat=$("swissvat").checked;s.origin=origin;localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
 }
 $("f").addEventListener("submit",e=>e.preventDefault());
