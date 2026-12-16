@@ -1,5 +1,3 @@
-# Was kostet's wirklich?
+# Umgezogen
 
-Importkosten-Rechner für die Schweiz (MWST, Freigrenze, Gebühren von Post, DHL und UPS).
-
-Online: https://seraphinschweizer-sys.github.io/was-kostets-wirklich/
+Neu: https://zollgebuehren-rechner.github.io/ (Code: github.com/zollgebuehren-rechner/zollgebuehren-rechner.github.io)
